@@ -190,16 +190,16 @@ O banco de dados tem quatro partes:
 
 ## Para usar
 
-O guia completo, para quem não é de TI, é o [LEIA-ME](https://github.com/DanDanelli/job-finder/blob/main/LEIA-ME.md), que também explica o que vai em cada arquivo, campo por campo. A pasta pronta é o [job-search-cowork.zip](https://github.com/DanDanelli/job-finder/releases/latest/download/job-search-cowork.zip), da [versão cowork-v1](https://github.com/DanDanelli/job-finder/releases/tag/cowork-v1); o download começa sozinho e não precisa de conta no GitHub.
+Você precisa do app do Claude para computador (Mac ou Windows), num plano pago que inclua o Cowork, do currículo em PDF e de uma conta no Indeed, que é gratuita e dá para criar na hora de conectar. O [LEIA-ME](https://github.com/DanDanelli/job-finder/blob/main/LEIA-ME.md) tem este mesmo passo a passo e explica o que vai em cada arquivo, campo por campo.
 
-Em resumo:
+1. **Baixe a pasta.** Clique em [job-search-cowork.zip](https://github.com/DanDanelli/job-finder/releases/latest/download/job-search-cowork.zip), da [versão cowork-v1](https://github.com/DanDanelli/job-finder/releases/tag/cowork-v1). O download começa sozinho e não precisa de conta no GitHub. No Mac, clique duas vezes no zip; no Windows, clique com o botão direito e escolha **Extrair tudo...**. Aparece uma pasta chamada `job-search`: mova para a sua pasta **Documentos**. Não use o botão verde **Code** › **Download ZIP** do GitHub, que baixa o projeto inteiro e não a pasta pronta.
+2. **Conecte o Indeed.** No app do Claude, abra **Customize** e depois **Connectors** (Conectores). Clique no **+**, procure **Indeed**, clique em **Connect** e entre com a sua conta do Indeed.
+3. **Crie o projeto no Cowork.** No app do Claude, abra o **Cowork** e crie um projeto novo. Escolha **Use an existing folder** (usar uma pasta existente) e selecione a pasta `job-search`.
+4. **Crie o seu perfil.** Numa conversa nova dentro do projeto, escreva **criar meu perfil** e anexe o currículo. O Claude lê e pergunta o que faltar: onde você pode trabalhar, se aceita remoto ou híbrido, CLT ou PJ, salário mínimo, o que você não quer. Ele só grava o perfil quando você aprovar.
+5. **Busque vagas.** Escreva **buscar vagas**. O Claude mostra as melhores, cada uma com um número (J1, J2...), um resumo, os pontos fortes, o que falta e o link. Depois diga o que achou, do seu jeito e com o motivo: "salvar J3", "descartar J5, é agência de publicidade", "me candidatei à J7".
 
-1. **Baixe e descompacte a pasta** e guarde em Documentos.
-2. **Conecte o Indeed** no app do Claude, em Customize, Connectors.
-3. **Crie um projeto no Cowork** usando a pasta.
-4. **Escreva "criar meu perfil"** e anexe o currículo. O Claude pergunta o que faltar e só grava quando você aprovar.
-5. **Escreva "buscar vagas"** e diga o que achou de cada uma, com o motivo.
+Se quiser, escreva **criar meu painel** para decidir pelo celular ou pelo computador, e peça ao Claude, no projeto, para agendar "buscar vagas" todo dia de manhã e a "revisão semanal" às segundas.
 
-Se quiser, escreva "criar meu painel" para decidir pelo celular ou pelo computador, e peça ao Claude para agendar "buscar vagas" todo dia de manhã e a "revisão semanal" às segundas.
+Se o Claude disser que não tem o Indeed, confira se o conector está ligado na conversa: botão **+** na caixa de mensagem, depois **Connectors**. Se ele não seguir o passo a passo (não grava as vagas, não numera), copie todo o texto do `CLAUDE.md` e cole nas instruções do projeto, em **Customize**, dentro do projeto do Cowork.
 
 Não compartilhe a pasta e não a coloque num repositório público: o seu perfil e as suas decisões ficam nela.

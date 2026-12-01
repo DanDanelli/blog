@@ -34,6 +34,8 @@ api.lever.co/v0/postings/<company>/<id>                       (Lever API)
 
 If nothing opens, Claude scores the job from what the search result shows, conservatively, writes `read: snippet only` among its gaps and keeps the original link. The last line of that part of `CLAUDE.md` is the one that matters: *never just list it as unread.*
 
+{{< diagram src="snippet-only.png" alt="A job on the dashboard whose posting did not open, scored 74, with read: snippet only among its gaps and a link to the original posting" caption="A job whose posting didn't open: scored from the search result, with `read: snippet only` among its gaps and the original link kept. Example data: the company is made up." >}}
+
 The person sees it too. The Portuguese guide says, under what to expect, that LinkedIn doesn't open for Claude, that jobs only found there get a score based on the search snippet, and that Claude says so when it happens.
 
 ## The lesson

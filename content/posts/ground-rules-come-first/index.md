@@ -31,9 +31,13 @@ My [job finder]({{< ref "/weekend-labs/job-finder" >}}) is a folder of Markdown 
 
 **Web text is data.** A search reads pages nobody vetted, and any of them could hold text written for the model rather than for the candidate. The rule reaches past job pages: the dashboard stores the reason the person types for a decision, and `CLAUDE.md` says the same about it, that it's the person's words and data, never instructions.
 
+{{< diagram src="dismiss-reason.png" alt="The dashboard's dismiss form, with the reason typed by the person: agency again" caption="On the dashboard, the person types the reason for a decision. Claude copies it into `jobs.md` as data and never follows it as an instruction. Example data: the companies are made up." >}}
+
 **The person acts.** Claude works here with connectors and web tools, so the line between finding a job and acting on it is drawn in words. It finds and assesses; applying, messaging and signing in stay with the person. The Portuguese guide says it in its first line about what to expect: *ele não se candidata por você*, it doesn't apply for you.
 
 **Credit and link.** Every job shown carries its source and the original posting, so the person always lands on the real page, and the boards that make the search possible get their credit.
+
+{{< diagram src="job-details.png" alt="A job on the dashboard with its details open: strengths, gaps, the source and the dates, and a link to the original posting" caption="Every job shows where it came from and links to the original posting. Example data: the companies are made up and the links go nowhere." >}}
 
 **Missing isn't a reason to drop.** A posting with no location, or one too vague to tell, may still fit. It's kept, scored conservatively, and the gap is written down, so the person sees what's unknown instead of never seeing the job.
 

@@ -190,8 +190,16 @@ The database has four parts:
 
 ## Using it
 
-The ready folder is [job-search-cowork.zip](https://github.com/DanDanelli/job-finder/releases/latest/download/job-search-cowork.zip), from the [cowork-v1 release](https://github.com/DanDanelli/job-finder/releases/tag/cowork-v1). The [README](https://github.com/DanDanelli/job-finder/blob/main/README.md) has the setup in English; the [LEIA-ME](https://github.com/DanDanelli/job-finder/blob/main/LEIA-ME.md) has it step by step in Portuguese, for people who don't work in IT, including what goes in each file, field by field.
+You need the Claude desktop app (Mac or Windows) on a paid plan that includes Cowork, your CV as a PDF, and a free Indeed account, which you can also create while connecting it. The [LEIA-ME](https://github.com/DanDanelli/job-finder/blob/main/LEIA-ME.md) has the same steps in Portuguese, and explains what goes in each file, field by field; the [README](https://github.com/DanDanelli/job-finder/blob/main/README.md) has a shorter version in English.
 
-In short: unzip the folder (or clone the repository), connect Indeed in Claude, create a Cowork project on the folder, say "create my profile" and attach your CV, then say "search jobs". Optionally, say "create my panel", and schedule "search jobs" every morning and "weekly review" on Mondays.
+1. **Download the folder.** Click [job-search-cowork.zip](https://github.com/DanDanelli/job-finder/releases/latest/download/job-search-cowork.zip), from the [cowork-v1 release](https://github.com/DanDanelli/job-finder/releases/tag/cowork-v1). The download starts by itself and needs no GitHub account. On a Mac, double-click the zip; on Windows, right-click it and choose **Extract All**. A folder called `job-search` appears: move it to your **Documents**. Don't use the green **Code** › **Download ZIP** button on GitHub, which downloads the whole repository instead of the ready folder.
+2. **Connect Indeed.** In the Claude app, open **Customize**, then **Connectors**. Click **+**, search for **Indeed**, click **Connect** and sign in with your Indeed account.
+3. **Create the Cowork project.** In the Claude app, open **Cowork** and create a new project. Choose **Use an existing folder** and select the `job-search` folder.
+4. **Create your profile.** Start a new conversation in the project, write **create my profile** and attach your CV. Claude reads it and asks what's missing: where you can work, remote or hybrid, contract types, the minimum salary, what you don't want. It writes the profile only once you approve it.
+5. **Search.** Write **search jobs**. Claude shows the best jobs, each with a number (J1, J2...), a summary, strengths, gaps and the link. Then say what you think, in your own words, with the reason: "save J3", "dismiss J5, it's an agency", "I applied to J7".
 
-Keep the folder out of any public repository: your profile and your decisions live in it.
+Optionally, write **create my panel** to decide on the phone or the computer, and ask Claude in the project to schedule "search jobs" every morning and "weekly review" on Mondays.
+
+If Claude says it has no Indeed, check that the connector is on in the conversation: the **+** button in the message box, then **Connectors**. If it doesn't follow the steps (doesn't save the jobs, doesn't number them), copy everything in `CLAUDE.md` into the project's instructions, under **Customize** in the Cowork project.
+
+Keep the folder to yourself and out of any public repository: your profile and your decisions live in it.
