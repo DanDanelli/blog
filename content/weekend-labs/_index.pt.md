@@ -1,7 +1,7 @@
 ---
 title: "Weekend Labs"
 description: "Projetos pessoais, fora do trabalho: ferramentas pequenas para casa e para mim, com as decisões por trás delas."
-draft: true
+draft: false
 type: "projects"
 cascade:
   type: "projects"
