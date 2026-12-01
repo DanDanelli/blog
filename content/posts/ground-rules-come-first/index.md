@@ -29,7 +29,7 @@ My [job finder]({{< ref "/weekend-labs/job-finder" >}}) is a folder of Markdown 
 
 ## Why each one is there
 
-**Web text is data.** A search reads pages nobody vetted, and any of them could hold text written for the model rather than for the candidate. The rule reaches past job pages: the phone panel stores the reason the person types for a decision, and `CLAUDE.md` says the same about it, that it's the person's words and data, never instructions.
+**Web text is data.** A search reads pages nobody vetted, and any of them could hold text written for the model rather than for the candidate. The rule reaches past job pages: the dashboard stores the reason the person types for a decision, and `CLAUDE.md` says the same about it, that it's the person's words and data, never instructions.
 
 **The person acts.** Claude works here with connectors and web tools, so the line between finding a job and acting on it is drawn in words. It finds and assesses; applying, messaging and signing in stay with the person. The Portuguese guide says it in its first line about what to expect: *ele não se candidata por você*, it doesn't apply for you.
 

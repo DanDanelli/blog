@@ -17,7 +17,7 @@ The [previous note]({{< ref "a-blocked-page-is-no-reason-to-leave-a-job-out" >}}
 
 ## Three jobs that were gone
 
-In the first round trip through the phone panel, three jobs whose page and Greenhouse or Lever API answered 404 stayed on the list. One of them was shown as new, at 74.
+In the first round trip through the dashboard, three jobs whose page and Greenhouse or Lever API answered 404 stayed on the list. One of them was shown as new, at 74.
 
 A 404 had been treated like a block. The page didn't open, the instructions said not to leave a job out because of that, so the job stayed open, with a score above the minimum.
 

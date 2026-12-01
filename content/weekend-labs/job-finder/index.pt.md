@@ -10,7 +10,7 @@ stack: ["Claude Cowork", "Markdown", "Conector do Indeed", "Busca na web", "Arti
 highlights:
   - "Sem servidor e sem nada para instalar: arquivos Markdown num projeto do Cowork"
   - "Aprende com o motivo de cada decisão, e só o que você aprovar"
-  - "Um painel no celular que o próprio Cowork publica e mantém em dia com os arquivos"
+  - "Um painel que o próprio Cowork publica e mantém em dia com os arquivos"
   - "Um passo a passo em português para quem não é de TI"
 repo: "https://github.com/DanDanelli/job-finder"
 ---
@@ -21,7 +21,7 @@ repo: "https://github.com/DanDanelli/job-finder"
      running log de 2026-11-23 a 2026-12-01 (só as entradas do Cowork). Os trechos são dos
      arquivos do template, resumidos. -->
 
-O Job Finder é uma busca de vagas sem servidor e sem nada para instalar: uma pasta de arquivos Markdown aberta como projeto no Claude Cowork. O `CLAUDE.md` é o programa, escrito em frases: onde procurar, o que descartar, como dar uma nota de 0 a 100 a cada vaga, o que guardar. O `profile.md` diz quem a pessoa é e o que procura. O `jobs.md` guarda cada vaga avaliada e o que a pessoa decidiu. O `rules.md` guarda o que o Claude aprendeu com essas decisões, e só depois que a pessoa aprova. O único HTML, um painel opcional para o celular, é publicado pelo próprio Cowork. Quem nunca abriu um terminal monta tudo a partir de um zip: conecta o Indeed, cria o projeto, escreve "criar meu perfil" e depois "buscar vagas".
+O Job Finder é uma busca de vagas sem servidor e sem nada para instalar: uma pasta de arquivos Markdown aberta como projeto no Claude Cowork. O `CLAUDE.md` é o programa, escrito em frases: onde procurar, o que descartar, como dar uma nota de 0 a 100 a cada vaga, o que guardar. O `profile.md` diz quem a pessoa é e o que procura. O `jobs.md` guarda cada vaga avaliada e o que a pessoa decidiu. O `rules.md` guarda o que o Claude aprendeu com essas decisões, e só depois que a pessoa aprova. O único HTML, um painel opcional, é publicado pelo próprio Cowork. Quem nunca abriu um terminal monta tudo a partir de um zip: conecta o Indeed, cria o projeto, escreve "criar meu perfil" e depois "buscar vagas".
 
 ## Em resumo
 
@@ -32,7 +32,7 @@ O Job Finder é uma busca de vagas sem servidor e sem nada para instalar: uma pa
 | **Fontes** | O conector oficial do Indeed, a busca na web em Gupy, LinkedIn, Vagas e InfoJobs, e três sites de vagas remotas. São exemplos: a lista é uma seção do `CLAUDE.md`, que dá para editar |
 | **Avaliação** | De 0 a 100 de acordo com o perfil, até 25 vagas por busca, com pontos fortes, lacunas e impeditivos. Qualquer impeditivo limita a nota a 40 |
 | **Aprendizado** | O motivo de cada decisão e uma revisão semanal que propõe regras. Só valem as regras aprovadas |
-| **No celular** | Um painel opcional: uma página privada de Artifact com um pequeno banco de dados, publicada pelo Cowork |
+| **Painel** | Opcional: uma página privada de Artifact com um pequeno banco de dados, publicada pelo Cowork, para o celular ou o computador |
 | **Dados** | Na pasta, no computador da própria pessoa |
 | **Custo** | Nenhuma conta à parte: cada busca usa parte do limite do plano do Claude |
 
@@ -135,7 +135,7 @@ Cada vaga avaliada e a decisão sobre ela, em três seções:
 - J17 · 2026-10-02 · 81 · Brand Manager, Company Y · dismissed · reason: agency, not in-house
 ```
 
-**Um número nunca é reaproveitado.** Cada vaga é J mais um número, um a mais que o maior do arquivo. É isso que deixa a pessoa dizer "salvar J3" na conversa, ou tocar no celular, e falar de uma vaga só.
+**Um número nunca é reaproveitado.** Cada vaga é J mais um número, um a mais que o maior do arquivo. É isso que deixa a pessoa dizer "salvar J3" na conversa, ou tocar no painel, e falar de uma vaga só.
 
 **O motivo fica nas palavras da pessoa.** "Descartar J5, é agência" vira o `reason` na linha de decisão daquela vaga. O Claude pergunta o motivo quando a pessoa não diz, mas não insiste. É com os motivos que todo o resto aprende. Decidir pelo Claude ou pelo painel, em vez de editar o arquivo, mantém as datas e os motivos no formato certo.
 
@@ -167,7 +167,7 @@ Cada vaga avaliada e a decisão sobre ela, em três seções:
 
 ## `panel.html`: o painel
 
-Não dá para tocar num arquivo Markdown no celular. Numa página de Artifact com um pequeno banco de dados, dá. Ao ouvir "criar meu painel", o Cowork publica o `panel.html` como um artifact privado, exatamente como está, menos o título, que ele escreve no idioma do perfil. Depois preenche o banco de dados da página a partir do `jobs.md` e grava o link no `profile.md`. A página mostra as vagas com nota igual ou acima do mínimo em abas (Novas, Salvas, Candidatei, Descartadas e encerradas), e a pessoa salva, descarta ou marca "me candidatei" com um toque, e pode escrever o motivo.
+Não dá para tocar num arquivo Markdown. Numa página de Artifact com um pequeno banco de dados, dá, no celular ou no computador. Ao ouvir "criar meu painel", o Cowork publica o `panel.html` como um artifact privado, exatamente como está, menos o título, que ele escreve no idioma do perfil. Depois preenche o banco de dados da página a partir do `jobs.md` e grava o link no `profile.md`. A página mostra as vagas com nota igual ou acima do mínimo em abas (Novas, Salvas, Candidatei, Descartadas e encerradas), e a pessoa salva, descarta ou marca "me candidatei" com um toque, e pode escrever o motivo.
 
 {{< diagram src="panel-new.png" alt="O painel de vagas na aba New: vagas ordenadas pela nota, cada uma com o resumo e os botões Save, I applied e Dismiss" caption="O painel com os dados de exemplo, em inglês: as vagas novas, da maior nota para a menor, cada uma com a nota, o resumo e as ações. As empresas são inventadas e os links não levam a lugar nenhum." >}}
 
@@ -200,6 +200,6 @@ Em resumo:
 4. **Escreva "criar meu perfil"** e anexe o currículo. O Claude pergunta o que faltar e só grava quando você aprovar.
 5. **Escreva "buscar vagas"** e diga o que achou de cada uma, com o motivo.
 
-Se quiser, escreva "criar meu painel" para decidir pelo celular, e peça ao Claude para agendar "buscar vagas" todo dia de manhã e a "revisão semanal" às segundas.
+Se quiser, escreva "criar meu painel" para decidir pelo celular ou pelo computador, e peça ao Claude para agendar "buscar vagas" todo dia de manhã e a "revisão semanal" às segundas.
 
 Não compartilhe a pasta e não a coloque num repositório público: o seu perfil e as suas decisões ficam nela.

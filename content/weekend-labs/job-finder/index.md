@@ -10,7 +10,7 @@ stack: ["Claude Cowork", "Markdown", "Indeed connector", "Web search", "Artifact
 highlights:
   - "No server and nothing to install: Markdown files in a Cowork project"
   - "Learns from the reasons behind each decision, and only what you approve"
-  - "A phone panel that Cowork publishes and keeps in step with the files"
+  - "A dashboard that Cowork publishes and keeps in step with the files"
   - "A step-by-step guide in Portuguese for people outside IT"
 repo: "https://github.com/DanDanelli/job-finder"
 ---
@@ -21,7 +21,7 @@ repo: "https://github.com/DanDanelli/job-finder"
      running log 2026-11-23 to 2026-12-01 (Cowork entries only). Excerpts are from the
      template files, trimmed. -->
 
-Job Finder is a job search with no server and nothing to install: a folder of Markdown files, opened as a Claude Cowork project. `CLAUDE.md` is the program, written in sentences: where to search, what to drop, how to score a job from 0 to 100, what to keep. `profile.md` says who the person is and what they're after. `jobs.md` holds every job Claude scored and what the person decided. `rules.md` holds what Claude learned from those decisions, and only once the person approves it. The one piece of HTML, an optional panel for the phone, is published by Cowork itself. Someone who has never opened a terminal can set it up from a zip file: connect Indeed, create the project, say "create my profile", then "search jobs".
+Job Finder is a job search with no server and nothing to install: a folder of Markdown files, opened as a Claude Cowork project. `CLAUDE.md` is the program, written in sentences: where to search, what to drop, how to score a job from 0 to 100, what to keep. `profile.md` says who the person is and what they're after. `jobs.md` holds every job Claude scored and what the person decided. `rules.md` holds what Claude learned from those decisions, and only once the person approves it. The one piece of HTML, an optional dashboard, is published by Cowork itself. Someone who has never opened a terminal can set it up from a zip file: connect Indeed, create the project, say "create my profile", then "search jobs".
 
 ## At a glance
 
@@ -32,7 +32,7 @@ Job Finder is a job search with no server and nothing to install: a folder of Ma
 | **Sources** | Indeed's official connector, web search over Gupy, LinkedIn, Vagas and InfoJobs, and three remote job boards. They are examples: the list is a section of `CLAUDE.md`, open to edit |
 | **Scoring** | 0 to 100 against the profile, up to 25 jobs per search, with strengths, gaps and dealbreakers. Any dealbreaker caps the score at 40 |
 | **Learning** | The reasons behind each decision, and a weekly review that proposes rules. Only approved rules count |
-| **On the phone** | An optional panel: a private Artifact page with a small database, published by Cowork |
+| **Dashboard** | Optional: a private Artifact page with a small database, published by Cowork, for the phone or the computer |
 | **Data** | In the folder, on the person's own computer |
 | **Cost** | No bill of its own: each search uses part of the Claude plan's usage |
 
@@ -135,7 +135,7 @@ Every job Claude scored, and the decision on it, in three sections:
 - J17 · 2026-10-02 · 81 · Brand Manager, Company Y · dismissed · reason: agency, not in-house
 ```
 
-**Ids are never reused.** Each one is J plus a number, one more than the highest in the file. That's what lets the person say "save J3" in the chat, or tap it on the phone, and mean exactly one job.
+**Ids are never reused.** Each one is J plus a number, one more than the highest in the file. That's what lets the person say "save J3" in the chat, or tap it on the dashboard, and mean exactly one job.
 
 **The reason is kept in the person's own words.** "Dismiss J5, it's an agency" becomes the `reason` on that job's decision line. Claude asks for a reason when there's none, but doesn't insist. The reasons are what everything else learns from. Deciding through Claude or the panel, rather than editing the file, keeps the dates and reasons in the right format.
 
@@ -167,7 +167,7 @@ Every job Claude scored, and the decision on it, in three sections:
 
 ## `panel.html`: the dashboard
 
-Markdown files can't be tapped on a phone. An Artifact page with a small database can. Saying "create my panel" makes Cowork publish `panel.html` as a private artifact, exactly as it is except for the title, which it writes in the profile's language. It fills the page's database from `jobs.md` and writes the link into `profile.md`. The page shows the jobs at or above the minimum score in tabs (new, saved, applied, dismissed and closed), and the person saves, dismisses or marks "I applied" with a tap, with an optional reason.
+Markdown files can't be tapped. An Artifact page with a small database can, on the phone or the computer. Saying "create my panel" makes Cowork publish `panel.html` as a private artifact, exactly as it is except for the title, which it writes in the profile's language. It fills the page's database from `jobs.md` and writes the link into `profile.md`. The page shows the jobs at or above the minimum score in tabs (new, saved, applied, dismissed and closed), and the person saves, dismisses or marks "I applied" with a tap, with an optional reason.
 
 {{< diagram src="panel-new.png" alt="The job panel showing the New tab: jobs ordered by score, each with its summary and the Save, I applied and Dismiss buttons" caption="The panel with the example data: new jobs, best first, each with its score, summary and actions. The companies are made up and the links go nowhere." >}}
 
