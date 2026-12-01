@@ -286,6 +286,9 @@ a:hover { color: var(--redline); }
 .prose th, .prose td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--text); border-bottom-color: var(--muted); }
 .prose td { color: var(--text-2); }
+/* Inline code in a cell stays whole: overflow-wrap: anywhere (above) lets the column shrink to one
+   character. The table already scrolls sideways when it doesn't fit. */
+.prose td code, .prose th code { white-space: nowrap; overflow-wrap: normal; }
 
 .post-tags { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
