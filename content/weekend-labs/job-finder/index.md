@@ -52,7 +52,7 @@ The rest of this page goes file by file: what each one holds, and the decisions 
 
 ## `CLAUDE.md`: the program
 
-Instructions in plain English, in sections: ground rules, sources, search, scoring, the format of `jobs.md`, decisions, evaluating a single link, the weekly review, the panel and the profile. The answers come out in the profile's language. If Cowork doesn't pick the file up on its own, its text goes into the project's instructions. Its ground rules, the sources, the shape of a search and what happens when a page won't open are in the first note below.
+Instructions in plain English, in sections: ground rules, sources, search, scoring, the format of `jobs.md`, decisions, evaluating a single link, the weekly review, the panel and the profile. The answers come out in the profile's language. If Cowork doesn't pick the file up on its own, its text goes into the project's instructions. Its ground rules, the sources, the shape of a search and what happens when a page won't open are in the notes below.
 
 **The scoring scale is written out**, so a score means the same thing every day:
 

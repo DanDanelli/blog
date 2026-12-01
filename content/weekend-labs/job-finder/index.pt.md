@@ -52,7 +52,7 @@ O resto da página passa arquivo por arquivo: o que cada um guarda e as decisõe
 
 ## `CLAUDE.md`: o programa
 
-Instruções em inglês comum, em seções: regras básicas, fontes, busca, nota, o formato do `jobs.md`, decisões, avaliar um link avulso, a revisão semanal, o painel e o perfil. As respostas saem no idioma do perfil. Se o Cowork não ler o arquivo sozinho, o texto dele vai para as instruções do projeto. As regras básicas, as fontes, o formato de uma busca e o que acontece quando uma página não abre estão na primeira nota, abaixo.
+Instruções em inglês comum, em seções: regras básicas, fontes, busca, nota, o formato do `jobs.md`, decisões, avaliar um link avulso, a revisão semanal, o painel e o perfil. As respostas saem no idioma do perfil. Se o Cowork não ler o arquivo sozinho, o texto dele vai para as instruções do projeto. As regras básicas, as fontes, o formato de uma busca e o que acontece quando uma página não abre estão nas notas, abaixo.
 
 **A escala de notas está escrita**, para que uma nota queira dizer a mesma coisa todo dia:
 
