@@ -12,7 +12,7 @@
     <div class="wrap post-header-inner">
       <nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}">
         {{- with $project }}
-        <a href="{{ (site.GetPage "/projects").RelPermalink }}">{{ i18n "projects" }}</a><span aria-hidden="true">/</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a><span aria-hidden="true">/</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{- else }}
         <a href="{{ (site.GetPage "/posts").RelPermalink }}">{{ i18n "notes" }}</a>
         {{- end }}

@@ -26,7 +26,7 @@
       <p class="panel-side-title">{{ i18n "atAGlance" }}</p>
       <ul class="highlights">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
       {{- end }}
-      <p class="panel-soon">{{ i18n "notesSoon" (dict "RSS" ("index.xml" | relLangURL)) | safeHTML }}</p>
+      {{- if .Params.series }}<p class="panel-soon">{{ i18n "notesSoon" (dict "RSS" ("index.xml" | relLangURL)) | safeHTML }}</p>{{ end }}
     {{- end }}
   </div>
 </article>

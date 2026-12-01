@@ -13,6 +13,10 @@ homeNotes = 5
 # How many projects get a full panel on the home page (the rest show as cards)
 homeProjects = 3
 
+# Content sections that hold project pages, in the order the home page shows them.
+# "projects" holds work projects; "weekend-labs" holds personal ones.
+projectSections = ["projects", "weekend-labs"]
+
 [author]
   name = "Daniel M. Danelli"
   short = "Daniel M. Danelli"

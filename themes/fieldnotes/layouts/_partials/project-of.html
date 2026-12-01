@@ -3,7 +3,7 @@
 {{- $project := false }}
 {{- with .Params.series }}
   {{- $s := index . 0 }}
-  {{- range partial "localized.html" (dict "section" "projects") }}
+  {{- range partial "all-projects.html" . }}
     {{- if in .Params.series $s }}{{ $project = . }}{{ end }}
   {{- end }}
 {{- end }}

@@ -1,0 +1,7 @@
+{{- /* Projects from every project section (site.Params.projectSections, default ["projects"]),
+       in the current language with the default-language fallback of localized.html. */ -}}
+{{- $out := first 0 site.RegularPages }}
+{{- range site.Params.projectSections | default (slice "projects") }}
+  {{- $out = $out | append (partial "localized.html" (dict "section" .)) }}
+{{- end }}
+{{- return $out }}
