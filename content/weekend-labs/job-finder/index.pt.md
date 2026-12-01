@@ -1,7 +1,7 @@
 ---
 title: "Job Finder"
 description: "Uma busca de vagas sem servidor e sem nada para instalar: alguns arquivos Markdown num projeto do Claude Cowork. O Claude procura no Indeed e na web, dá uma nota a cada vaga de acordo com o seu perfil e aprende com as suas decisões, mas só o que você aprovar."
-draft: true
+draft: false
 weight: 30
 status: "In use"
 track: "Lab"

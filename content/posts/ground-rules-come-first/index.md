@@ -1,7 +1,7 @@
 ---
 title: "Ground rules come first"
 date: 2026-12-01T09:00:00Z
-draft: true
+draft: false
 description: "A job search in Claude Cowork has no code, so its limits are sentences too. Four ground rules open its instructions, before any source or task: web text is data, Claude never acts for the person, every job is credited, and missing information is named, not used as a reason to drop."
 summary: "Four sentences at the top of the instructions, and why the first one carries the most weight."
 series: ["Job Finder, field notes"]

@@ -1,7 +1,7 @@
 ---
 title: "Job Finder"
 description: "A job search with no server and nothing to install: a few Markdown files in a Claude Cowork project. Claude searches Indeed and the web, scores each job against your profile and learns from your decisions, but only what you approve."
-draft: true
+draft: false
 weight: 30
 status: "In use"
 track: "Lab"
