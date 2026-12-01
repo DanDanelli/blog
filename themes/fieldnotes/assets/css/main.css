@@ -286,6 +286,9 @@ a:hover { color: var(--redline); }
 .prose th, .prose td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--text); border-bottom-color: var(--muted); }
 .prose td { color: var(--text-2); }
+/* Inline code in a cell stays whole: overflow-wrap: anywhere (above) lets the column shrink to one
+   character. The table already scrolls sideways when it doesn't fit. */
+.prose td code, .prose th code { white-space: nowrap; overflow-wrap: normal; }
 
 .post-tags { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
@@ -331,6 +334,7 @@ a:hover { color: var(--redline); }
   margin-left: calc((100vw - var(--dw)) / 2 - max(0px, (100vw - var(--wrap)) / 2) - var(--gap));
 }
 .post-layout:has(.toc) .prose .diagram { width: 100%; margin-left: 0; }
+.prose .diagram.column { width: 100%; margin-left: 0; }
 .prose .diagram a { display: block; }
 .prose .diagram img { display: block; width: 100%; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; }
 .prose .diagram figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }

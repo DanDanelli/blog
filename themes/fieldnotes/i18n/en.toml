@@ -18,6 +18,7 @@ rssFeed = "RSS feed"
 # Home and lists
 projects = "Projects"
 allProjects = "All projects"
+allIn = "All in {{ .Title }}"
 latestNotes = "Latest notes"
 allNotes = "All notes"
 notes = "Notes"

@@ -5,7 +5,7 @@
   {{- $names := newScratch }}{{ $counts := newScratch }}
   {{- range $pages }}
     {{- $project := partial "project-of.html" . }}
-    {{- $name := cond (ne $project false) $project.Title (index (.Params.categories | default (slice (i18n "notes"))) 0) }}
+    {{- $name := index (.Params.categories | default (slice (i18n "notes"))) 0 }}{{ with $project }}{{ $name = .Title }}{{ end }}
     {{- $names.Set ($name | urlize) $name }}
     {{- $counts.Add ($name | urlize) 1 }}
   {{- end }}

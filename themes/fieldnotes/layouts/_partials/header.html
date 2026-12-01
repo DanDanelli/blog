@@ -8,8 +8,10 @@
     <nav class="site-nav" aria-label="{{ i18n "mainMenu" }}">
       {{- $current := . }}
       {{- $section := .Section }}
-      {{- if and .IsPage (eq .Section "posts") (ne (partial "project-of.html" .) false) }}{{ $section = "projects" }}{{ end }}
+      {{- if and .IsPage (eq .Section "posts") (ne (partial "project-of.html" .) false) }}{{ $section = (partial "project-of.html" .).Section }}{{ end }}
       {{- range site.Menus.main }}
+        {{- /* A pageRef to a page that isn't built (a draft section, say) has no URL: skip it. */ -}}
+        {{- if not .URL }}{{ continue }}{{ end }}
         {{- $active := $current.IsMenuCurrent "main" . }}
         {{- with .Page }}{{ if and (not $active) (eq $section .Section) (ne $current.Kind "home") (ne .Section "") }}{{ $active = true }}{{ end }}{{ end }}
         <a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>

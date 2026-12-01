@@ -4,7 +4,7 @@
 <article class="post project">
   <header class="post-header grid-paper">
     <div class="wrap post-header-inner">
-      <nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}"><a href="{{ (site.GetPage "/projects").RelPermalink }}">{{ i18n "projects" }}</a></nav>
+      <nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></nav>
       <h1 class="post-title">{{ .Title }}</h1>
       {{- with .Description }}<p class="post-lede">{{ . }}</p>{{ end }}
       <div class="note-meta post-meta">
@@ -23,6 +23,8 @@
   <div class="wrap post-layout">
     <div class="post-main">
       <div class="prose">{{ .Content }}</div>
+      {{- /* A project without a series has no build notes planned: no section, no "first note soon". */ -}}
+      {{- if .Params.series }}
       <section class="project-chapters" id="build-notes">
         <h2>{{ i18n "notesFromTheBuild" }}</h2>
         {{- if $chapters }}
@@ -32,6 +34,7 @@
           <p class="panel-soon">{{ i18n "firstNoteSoon" (dict "RSS" ("index.xml" | relLangURL)) | safeHTML }}</p>
         {{- end }}
       </section>
+      {{- end }}
     </div>
   </div>
 </article>

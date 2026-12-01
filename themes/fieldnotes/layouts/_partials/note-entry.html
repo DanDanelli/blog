@@ -2,7 +2,8 @@
 {{- $p := .page }}
 {{- $track := index ($p.Params.categories | default (slice (i18n "notes"))) 0 }}
 {{- $project := partial "project-of.html" $p }}
-{{- $group := cond (ne $project false) $project.Title $track }}
+{{- /* cond evaluates both branches, so $project.Title must not be read when there is no project. */ -}}
+{{- $group := $track }}{{ with $project }}{{ $group = .Title }}{{ end }}
 <article class="note{{ if .compact }} note-compact{{ end }}" data-group="{{ $group | urlize }}">
   <div class="note-meta">
     {{- with $project }}

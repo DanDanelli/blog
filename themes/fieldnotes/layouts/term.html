@@ -8,7 +8,7 @@
 </section>
 <section class="wrap list-body narrow">
   {{ partial "note-list.html" (dict "pages" (where .Pages "Section" "posts") "filters" false) }}
-  {{- $projects := where .Pages "Section" "projects" }}
+  {{- $projects := where .Pages "Section" "in" (site.Params.projectSections | default (slice "projects")) }}
   {{- with $projects }}
   <h2 class="list-subhead">{{ i18n "projects" }}</h2>
   <div class="project-grid">{{ range . }}{{ partial "project-card.html" . }}{{ end }}</div>

@@ -10,7 +10,7 @@
   <ul class="stack" aria-label="{{ i18n "stack" }}">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   {{- end }}
   <p class="project-foot muted">
-    {{- if $notes }}{{ i18n "buildNotes" (len $notes) }}{{ else }}{{ i18n "buildNotesSoon" }}{{ end }}
+    {{- if $notes }}{{ i18n "buildNotes" (len $notes) }}{{ else if .Params.series }}{{ i18n "buildNotesSoon" }}{{ end }}
     {{- with .Params.repo }} <span class="sep" aria-hidden="true">/</span> <a href="{{ . }}" rel="noopener" target="_blank">{{ i18n "sourceCode" }}</a>{{ end }}
   </p>
 </article>
