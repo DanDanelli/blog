@@ -1,13 +1,15 @@
 {{- /* A diagram too dense for the text column: spans the page width where no TOC sits beside it,
        and links to the full-size file. Usage: {{< diagram src="file.png" alt="..." caption="..." >}}
-       The file is served under a fingerprinted name, so a redrawn diagram is never stale in a cache. */ -}}
+       The file is served under a fingerprinted name, so a redrawn diagram is never stale in a cache.
+       fit="column" keeps it in the text column: for a picture too narrow to be shown wider,
+       such as a screenshot of a chat. */ -}}
 {{- $src := .Get "src" }}
 {{- $alt := .Get "alt" }}
 {{- $img := .Page.Resources.Get $src }}
 {{- if not $img }}{{ errorf "diagram: resource %q not found in %s" $src .Page.File.Path }}{{ end }}
 {{- $w := $img.Width }}{{ $h := $img.Height }}
 {{- $url := ($img | fingerprint "md5").RelPermalink }}
-<figure class="diagram">
+<figure class="diagram{{ if eq (.Get "fit") "column" }} column{{ end }}">
   <a href="{{ $url }}" target="_blank" rel="noopener" title="{{ i18n "openFullSize" }}">
     <img src="{{ $url }}" alt="{{ $alt }}" width="{{ $w }}" height="{{ $h }}" loading="lazy" decoding="async">
   </a>

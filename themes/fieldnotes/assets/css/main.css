@@ -334,6 +334,7 @@ a:hover { color: var(--redline); }
   margin-left: calc((100vw - var(--dw)) / 2 - max(0px, (100vw - var(--wrap)) / 2) - var(--gap));
 }
 .post-layout:has(.toc) .prose .diagram { width: 100%; margin-left: 0; }
+.prose .diagram.column { width: 100%; margin-left: 0; }
 .prose .diagram a { display: block; }
 .prose .diagram img { display: block; width: 100%; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; }
 .prose .diagram figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }

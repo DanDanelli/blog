@@ -157,13 +157,19 @@ Cada vaga avaliada e a decisão sobre ela, em três seções:
 
 **As regras são propostas uma vez por semana, com evidência.** A revisão semanal começa pelas divergências: vagas descartadas com 75 ou mais, e vagas salvas ou com candidatura com menos de 60. Depois o Claude lê todos os motivos e propõe até três regras, cada uma curta e verificável ("Descarta vagas em agências de publicidade"), cada uma apoiada em pelo menos duas decisões e numa frase que as cita.
 
+{{< diagram fit="column" src="weekly-review.png" alt="Uma revisão semanal no Claude Cowork: a decisão vinda do painel, as divergências, a taxa de acerto, a limpeza e a primeira regra proposta esperando resposta" caption="Uma revisão semanal na pasta de exemplo, em inglês: primeiro a decisão tocada no painel, depois as divergências, a taxa de acerto e a limpeza, e uma pergunta para cada regra proposta. As empresas e as vagas são inventadas." >}}
+
 **Só valem as regras aprovadas.** Uma regra proposta espera a pessoa aprovar, reescrever ou rejeitar. As rejeitadas ficam no arquivo, para a mesma regra não voltar na semana seguinte. As aprovadas pesam na nota como preferências, e a pessoa também pode escrever uma regra sua direto em Approved.
+
+{{< diagram fit="column" src="rules-approved.png" alt="As respostas às regras propostas e o fim da revisão semanal, com as regras aprovadas" caption="As respostas e o fim da revisão: as regras aprovadas e o motivo que a pessoa deu para uma vaga descartada sem motivo." >}}
 
 **A revisão mede a si mesma.** Ela mostra uma taxa de acerto: das vagas decididas com nota 70 ou mais, quantas foram salvas ou tiveram candidatura, com o número de vagas por trás.
 
-## `panel.html`: o celular
+## `panel.html`: o painel
 
 Não dá para tocar num arquivo Markdown no celular. Numa página de Artifact com um pequeno banco de dados, dá. Ao ouvir "criar meu painel", o Cowork publica o `panel.html` como um artifact privado, exatamente como está, menos o título, que ele escreve no idioma do perfil. Depois preenche o banco de dados da página a partir do `jobs.md` e grava o link no `profile.md`. A página mostra as vagas com nota igual ou acima do mínimo em abas (Novas, Salvas, Candidatei, Descartadas e encerradas), e a pessoa salva, descarta ou marca "me candidatei" com um toque, e pode escrever o motivo.
+
+{{< diagram src="panel-new.png" alt="O painel de vagas na aba New: vagas ordenadas pela nota, cada uma com o resumo e os botões Save, I applied e Dismiss" caption="O painel com os dados de exemplo, em inglês: as vagas novas, da maior nota para a menor, cada uma com a nota, o resumo e as ações. As empresas são inventadas e os links não levam a lugar nenhum." >}}
 
 O banco de dados tem quatro partes:
 
@@ -175,6 +181,8 @@ O banco de dados tem quatro partes:
 | `meta/settings` | O idioma da página |
 
 **A página nunca escreve no `jobs.md`.** Ela só registra decisões. Antes de qualquer tarefa, o Cowork lê essas decisões, aplica cada uma no `jobs.md` e só então atualiza a vaga na página e apaga a decisão. Até lá, a vaga aparece como "aguardando o Claude", e dá para desfazer. Se o painel não responder, o Cowork segue com os arquivos e deixa as decisões para a próxima vez. Um lugar é dono da verdade e o outro só enfileira, então os dois não discordam. Na primeira volta completa, uma decisão tocada na página estava no `jobs.md` no começo da busca seguinte, e as vagas novas com 70 ou mais estavam na página depois dela.
+
+{{< diagram src="panel-waiting.png" alt="Uma vaga descartada com borda azul, marcada como aguardando o Claude passar para o jobs.md, com o botão Undo" caption="Um descarte tocado no painel fica aguardando o Claude, com borda azul, e ainda pode ser desfeito." >}}
 
 **A hora vem do relógio.** Nessa mesma volta, o Cowork escreveu 15:30 como a hora de uma busca cujo arquivo foi salvo às 15:10. Toda data e hora gravada no painel agora vem do relógio, nunca de uma estimativa.
 

@@ -157,13 +157,19 @@ Every job Claude scored, and the decision on it, in three sections:
 
 **Rules are proposed once a week, with evidence.** The weekly review starts with the disagreements: jobs dismissed at 75 or more, and jobs saved or applied to at under 60. Then Claude reads every reason and proposes up to three rules, each short and checkable ("Dismisses jobs at advertising agencies"), each backed by at least two decisions and one sentence naming them.
 
+{{< diagram fit="column" src="weekly-review.png" alt="A weekly review in Claude Cowork: the decision synced from the panel, the disagreements, the hit rate, the cleanup, and the first proposed rule waiting for an answer" caption="A weekly review on the example folder: the decision tapped on the panel comes first, then the disagreements, the hit rate and the cleanup, and a question for each proposed rule. The companies and jobs are made up." >}}
+
 **Only approved rules count.** A proposed rule waits until the person approves it, rewords it or rejects it. Rejected rules stay in the file, so the same rule isn't proposed again the next week. Approved rules weigh on the score like preferences, and the person can also write a rule of their own straight under Approved.
+
+{{< diagram fit="column" src="rules-approved.png" alt="The answers to the proposed rules and the end of the weekly review, listing the approved rules" caption="The answers, and the end of the review: the approved rules, and the reason the person gave for a job dismissed without one." >}}
 
 **The review measures itself.** It reports a hit rate: of the decided jobs scored 70 or more, the share saved or applied, with the number of jobs behind it.
 
-## `panel.html`: the phone
+## `panel.html`: the dashboard
 
 Markdown files can't be tapped on a phone. An Artifact page with a small database can. Saying "create my panel" makes Cowork publish `panel.html` as a private artifact, exactly as it is except for the title, which it writes in the profile's language. It fills the page's database from `jobs.md` and writes the link into `profile.md`. The page shows the jobs at or above the minimum score in tabs (new, saved, applied, dismissed and closed), and the person saves, dismisses or marks "I applied" with a tap, with an optional reason.
+
+{{< diagram src="panel-new.png" alt="The job panel showing the New tab: jobs ordered by score, each with its summary and the Save, I applied and Dismiss buttons" caption="The panel with the example data: new jobs, best first, each with its score, summary and actions. The companies are made up and the links go nowhere." >}}
 
 The database has four parts:
 
@@ -175,6 +181,8 @@ The database has four parts:
 | `meta/settings` | The language of the page |
 
 **The page never writes `jobs.md`.** It only records decisions. Before any task, Cowork reads them, applies each one to `jobs.md`, and only then updates the job on the page and deletes the decision. Until then the job shows as waiting for Claude, and the tap can be undone. If the panel can't be reached, Cowork carries on with the files and leaves the decisions for next time. One store owns the truth and the other only queues, so the two don't disagree. In the first round trip, a decision tapped on the page was in `jobs.md` at the start of the next search, and the new jobs at 70 or more were on the page after it.
+
+{{< diagram src="panel-waiting.png" alt="A dismissed job outlined in blue, labelled as waiting for Claude to copy it to jobs.md, with an Undo button" caption="A dismissal tapped on the panel waits for Claude, outlined in blue, and can still be undone." >}}
 
 **Times come from the clock.** In that same round trip, Cowork wrote 15:30 as the time of a search whose file was saved at 15:10. Every date and time written to the panel now comes from the clock, never from a guess.
 
